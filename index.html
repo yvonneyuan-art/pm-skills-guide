@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>phuryn/pm-skills 68 个能力地图</title>
+  <style>
+    :root {
+      --paper: #fafaf8;
+      --ink: #0a0a0a;
+      --grey-1: #f0f0ee;
+      --grey-2: #d4d4d2;
+      --grey-3: #737373;
+      --accent: #002FA7;
+      --accent-on: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.62;
+    }
+    a { color: inherit; }
+    code {
+      color: var(--grey-3);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+      overflow-wrap: anywhere;
+    }
+
+    .page { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 46px 0 76px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 42px; align-items: end; padding-bottom: 34px; border-bottom: 2px solid var(--ink); }
+    h1 { max-width: 860px; margin: 0; font-size: clamp(54px, 7vw, 92px); font-weight: 500; line-height: 0.98; letter-spacing: 0; }
+    .hero-brand { display: block; margin-bottom: 16px; color: var(--accent); font-size: clamp(26px, 3.2vw, 42px); font-weight: 500; line-height: 1.08; }
+    .hero-title-main { display: block; font-weight: 500; }
+    .hero-title-sub { display: block; font-size: clamp(38px, 5vw, 68px); font-weight: 500; }
+    .hero-copy { max-width: 820px; margin: 22px 0 0; color: var(--grey-3); font-size: 18px; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--grey-2); background: var(--grey-2); gap: 1px; }
+    .hero-stat { min-height: 100px; padding: 16px; background: var(--paper); }
+    .hero-stat strong { display: block; color: var(--accent); font-size: 42px; font-weight: 500; line-height: 1; }
+    .hero-stat span { display: block; margin-top: 8px; color: var(--grey-3); font-size: 13px; font-weight: 600; }
+
+    .toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 28px 0 46px; border: 1px solid var(--grey-2); background: var(--grey-2); }
+    .toc a { display: block; min-height: 92px; background: var(--paper); padding: 14px 16px; color: var(--ink); text-decoration: none; }
+    .toc strong { display: block; color: var(--ink); font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .toc span { display: block; margin-top: 8px; color: var(--grey-3); font-size: 13px; font-weight: 500; line-height: 1.45; }
+    .toc a:hover, .toc a:focus-visible { background: var(--accent); color: var(--accent-on); outline: none; }
+    .toc a:hover strong, .toc a:focus-visible strong,
+    .toc a:hover span, .toc a:focus-visible span { color: var(--accent-on); }
+
+    section { margin-top: 56px; }
+    .section-head { display: flex; gap: 16px; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+    .section-head.small { margin-top: 28px; }
+    h2 { margin: 0; font-size: clamp(28px, 4vw, 48px); line-height: 1.08; letter-spacing: 0; }
+    h3 { margin: 0; font-size: 22px; line-height: 1.22; }
+    .count { color: var(--accent); font-size: 14px; font-weight: 900; white-space: nowrap; }
+    .lead { max-width: 930px; margin: 18px 0 0; color: var(--grey-3); font-size: 17px; }
+
+    .definition { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 22px; border: 1px solid var(--grey-2); background: var(--grey-2); }
+    .definition article { min-height: 150px; padding: 22px; background: var(--paper); }
+    .definition h3 { margin-bottom: 8px; color: var(--accent); }
+    .definition p { margin: 0; color: var(--grey-3); }
+
+    .table-wrap { overflow-x: auto; border-bottom: 1px solid var(--grey-2); }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; font-size: 14px; table-layout: fixed; }
+    th, td { border-bottom: 1px solid var(--grey-2); padding: 13px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent); color: var(--accent-on); font-size: 12px; font-weight: 900; }
+    tbody tr:nth-child(even) { background: var(--grey-1); }
+    tbody tr:hover { background: rgba(0, 47, 167, 0.08); }
+    .lifecycle-table th:nth-child(1), .lifecycle-table td:nth-child(1) { width: 24%; }
+    .lifecycle-table th:nth-child(2), .lifecycle-table td:nth-child(2) { width: 28%; }
+    .lifecycle-table th:nth-child(3), .lifecycle-table td:nth-child(3) { width: 48%; }
+    .skill-index-table { min-width: 1160px; }
+    .skill-index-table th:nth-child(1), .skill-index-table td:nth-child(1) { width: 6%; text-align: right; }
+    .skill-index-table th:nth-child(2), .skill-index-table td:nth-child(2) { width: 17%; }
+    .skill-index-table th:nth-child(3), .skill-index-table td:nth-child(3) { width: 15%; }
+    .skill-index-table th:nth-child(4), .skill-index-table td:nth-child(4) { width: 16%; }
+    .skill-index-table th:nth-child(5), .skill-index-table td:nth-child(5) { width: 29%; }
+    .skill-index-table th:nth-child(6), .skill-index-table td:nth-child(6) { width: 17%; }
+    .appendix-table { min-width: 980px; }
+    .appendix-table th:nth-child(1), .appendix-table td:nth-child(1) { width: 7%; text-align: right; }
+    .appendix-table th:nth-child(2), .appendix-table td:nth-child(2) { width: 22%; }
+    .appendix-table th:nth-child(3), .appendix-table td:nth-child(3) { width: 43%; }
+    .appendix-table th:nth-child(4), .appendix-table td:nth-child(4) { width: 28%; }
+    .num { color: var(--accent); font-weight: 900; }
+    .skill { font-weight: 900; overflow-wrap: anywhere; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag-row.compact { gap: 5px; }
+    .tag { display: inline-flex; align-items: center; min-height: 26px; border: 1px solid var(--grey-2); background: var(--paper); padding: 2px 7px; color: var(--grey-3); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+
+    .module-grid { display: grid; gap: 12px; margin-top: 22px; }
+    .module-card { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px; align-items: start; border-top: 1px solid var(--grey-2); padding: 22px 0; }
+    .module-index { color: var(--accent); font-size: 28px; font-weight: 900; line-height: 1; }
+    .module-role { max-width: 900px; margin: 8px 0 14px; color: var(--grey-3); font-size: 16px; }
+    .module-card strong { color: var(--accent); font-size: 14px; white-space: nowrap; }
+    dl { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 14px; margin: 0 0 14px; }
+    dt { color: var(--ink); font-weight: 900; }
+    dd { margin: 0; color: var(--grey-3); }
+
+    .scenario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 22px; border: 1px solid var(--grey-2); background: var(--grey-2); }
+    .scenario-card { background: var(--paper); padding: 22px; }
+    .scenario-card h3 { color: var(--accent); }
+    .scenario-card p { margin: 8px 0 14px; color: var(--grey-3); }
+    .scenario-card ol { margin: 0; padding-left: 22px; }
+    .scenario-card li + li { margin-top: 6px; }
+
+    .choice-guide { display: grid; gap: 10px; max-width: 940px; margin-top: 20px; }
+    .choice-guide p { margin: 0; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--grey-1); }
+
+    .appendix-block { margin-top: 30px; }
+
+    .module-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+
+    .module-jump a {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border: 1px solid var(--grey-2);
+      background: var(--grey-1);
+      padding: 5px 10px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .module-jump a:hover,
+    .module-jump a:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-on);
+      outline: none;
+    }
+
+    .skill-index-block {
+      margin-top: 34px;
+    }
+
+    .skill-index-block h3 span {
+      margin-left: 8px;
+      color: var(--grey-3);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .module-skill-table {
+      min-width: 1180px;
+    }
+
+    .module-skill-table th:nth-child(1),
+    .module-skill-table td:nth-child(1) {
+      width: 6%;
+      text-align: right;
+    }
+
+    .module-skill-table th:nth-child(2),
+    .module-skill-table td:nth-child(2) {
+      width: 17%;
+    }
+
+    .module-skill-table th:nth-child(3),
+    .module-skill-table td:nth-child(3) {
+      width: 18%;
+    }
+
+    .module-skill-table th:nth-child(4),
+    .module-skill-table td:nth-child(4) {
+      width: 24%;
+    }
+
+    .module-skill-table th:nth-child(5),
+    .module-skill-table td:nth-child(5) {
+      width: 17%;
+    }
+
+    .module-skill-table th:nth-child(6),
+    .module-skill-table td:nth-child(6) {
+      width: 18%;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 20px, 1180px); padding-top: 28px; }
+      .hero { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(42px, 12vw, 64px); }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toc { grid-template-columns: 1fr; }
+      .definition, .scenario-grid { grid-template-columns: 1fr; }
+      .module-card { grid-template-columns: 44px minmax(0, 1fr); }
+      .module-card strong { grid-column: 2; }
+      dl { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1><span class="hero-brand">phuryn/pm-skills</span><span class="hero-title-main">68 个 PM Skills</span><span class="hero-title-sub">能力地图</span></h1>
+        <p class="hero-copy">一套覆盖产品发现、战略、执行、GTM、增长、数据分析与 AI 应用交付审查的 PM 工作流系统。这里按 12 个产品工作阶段、9 大模块和 6 个常见使用场景重新组织。</p>
+      </div>
+      <div class="hero-stats" aria-label="统计信息">
+        <div class="hero-stat"><strong>68</strong><span>Skills</span></div>
+        <div class="hero-stat"><strong>9</strong><span>模块</span></div>
+        <div class="hero-stat"><strong>12</strong><span>产品阶段</span></div>
+        <div class="hero-stat"><strong>6</strong><span>使用场景</span></div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="页面导航">
+      <a href="#what"><strong>这是什么</strong><span>先理解这套 skills 的定位、用途和适合人群。</span></a>
+      <a href="#lifecycle"><strong>生命周期地图</strong><span>按 12 个产品工作阶段看它们覆盖哪些问题。</span></a>
+      <a href="#modules"><strong>九大模块</strong><span>按仓库模块理解每组 skills 负责的工作域。</span></a>
+      <a href="#scenarios"><strong>按场景选择</strong><span>从新想法、用户反馈、PRD、GTM 等场景直接选组合。</span></a>
+      <a href="#skill-index"><strong>68 个索引</strong><span>按编号和模块查询全部 skills 的阶段、产出和路径。</span></a>
+      <a href="#choice-guide"><strong>如何选择</strong><span>用几条判断规则决定先用 discovery、strategy 还是 execution。</span></a>
+    </nav>
+
+    <section id="what" aria-labelledby="what-title">
+      <div class="section-head"><h2 id="what-title">1. 这套 Skills 是什么</h2><span class="count">orientation</span></div>
+      <p class="lead">它不是一堆孤立模板，而是一套把 PM 常见决策过程结构化的 AI 工作流工具箱。每项能力都对应一个具体产品管理任务：发现机会、识别假设、制定战略、写需求、规划发布、分析数据，或者审查 AI 写出来的应用。</p>
+      <div class="definition">
+        <article><h3>核心价值</h3><p>把模糊问题变成可讨论、可验证、可交付的结构化产物，减少只靠直觉做产品决策。</p></article>
+        <article><h3>适合人群</h3><p>产品经理、Founder、增长/市场负责人、用 AI 快速构建应用并需要交付审查的人。</p></article>
+        <article><h3>使用方式</h3><p>你可以按单项能力使用，也可以按场景把多个 skills 串成一条流程。</p></article>
+        <article><h3>阅读方式</h3><p>先看生命周期地图理解全局，再看场景组合，最后用 68 个索引查具体条目。</p></article>
+      </div>
+    </section>
+
+    <section id="lifecycle" aria-labelledby="lifecycle-title">
+      <div class="section-head"><h2 id="lifecycle-title">2. 一张图看懂全局</h2><span class="count">lifecycle map</span></div>
+      <p class="lead">如果从产品生命周期看，这 68 个 skills 大致覆盖 12 个阶段。注意：这不是线性瀑布流程，很多 skills 会在不同阶段反复使用。</p>
+      <div class="table-wrap">
+        <table class="lifecycle-table">
+          <thead><tr><th>阶段</th><th>你在解决的问题</th><th>代表 skills</th></tr></thead>
+          <tbody><tr><td>0. 想法萌芽</td><td>这个方向值不值得做？有哪些可能方向？</td><td><div class="tag-row compact"><span class="tag">brainstorm-ideas-new</span><span class="tag">identify-assumptions-new</span><span class="tag">startup-canvas</span><span class="tag">lean-canvas</span></div></td></tr>
+<tr><td>1. 市场与用户研究</td><td>谁有这个问题？市场有多大？竞品是谁？</td><td><div class="tag-row compact"><span class="tag">market-segments</span><span class="tag">user-personas</span><span class="tag">user-segmentation</span><span class="tag">market-sizing</span><span class="tag">competitor-analysis</span></div></td></tr>
+<tr><td>2. 产品发现</td><td>用户机会是什么？方案是什么？风险假设是什么？</td><td><div class="tag-row compact"><span class="tag">opportunity-solution-tree</span><span class="tag">interview-script</span><span class="tag">summarize-interview</span><span class="tag">prioritize-assumptions</span><span class="tag">brainstorm-experiments-*</span></div></td></tr>
+<tr><td>3. 产品战略</td><td>为什么做？为谁做？怎么赢？不做什么？</td><td><div class="tag-row compact"><span class="tag">product-strategy</span><span class="tag">product-vision</span><span class="tag">value-proposition</span><span class="tag">swot-analysis</span><span class="tag">porters-five-forces</span><span class="tag">ansoff-matrix</span></div></td></tr>
+<tr><td>4. 商业模式与定价</td><td>怎么赚钱？价格怎么定？商业模型是否成立？</td><td><div class="tag-row compact"><span class="tag">business-model</span><span class="tag">lean-canvas</span><span class="tag">monetization-strategy</span><span class="tag">pricing-strategy</span></div></td></tr>
+<tr><td>5. 规划与需求</td><td>怎么落成需求、路线图、backlog？</td><td><div class="tag-row compact"><span class="tag">create-prd</span><span class="tag">user-stories</span><span class="tag">job-stories</span><span class="tag">wwas</span><span class="tag">outcome-roadmap</span><span class="tag">prioritize-features</span></div></td></tr>
+<tr><td>6. 交付执行</td><td>Sprint 怎么排？风险怎么控？测试怎么设计？</td><td><div class="tag-row compact"><span class="tag">sprint-plan</span><span class="tag">stakeholder-map</span><span class="tag">pre-mortem</span><span class="tag">strategy-red-team</span><span class="tag">test-scenarios</span><span class="tag">dummy-dataset</span></div></td></tr>
+<tr><td>7. 发布与 GTM</td><td>从哪个市场切入？如何发布？销售怎么讲？</td><td><div class="tag-row compact"><span class="tag">beachhead-segment</span><span class="tag">ideal-customer-profile</span><span class="tag">gtm-strategy</span><span class="tag">gtm-motions</span><span class="tag">competitive-battlecard</span></div></td></tr>
+<tr><td>8. 增长与营销</td><td>如何定位、命名、传播、驱动增长？</td><td><div class="tag-row compact"><span class="tag">positioning-ideas</span><span class="tag">product-name</span><span class="tag">marketing-ideas</span><span class="tag">value-prop-statements</span><span class="tag">growth-loops</span><span class="tag">north-star-metric</span></div></td></tr>
+<tr><td>9. 数据分析与迭代</td><td>数据说明了什么？实验是否成功？留存哪里掉？</td><td><div class="tag-row compact"><span class="tag">sql-queries</span><span class="tag">cohort-analysis</span><span class="tag">ab-test-analysis</span><span class="tag">metrics-dashboard</span></div></td></tr>
+<tr><td>10. AI 应用交付</td><td>AI 写出来的应用能不能放心交付？</td><td><div class="tag-row compact"><span class="tag">shipping-artifacts</span><span class="tag">intended-vs-implemented</span></div></td></tr>
+<tr><td>11. PM 通用工作</td><td>文档、简历、法律草案、文字质量。</td><td><div class="tag-row compact"><span class="tag">grammar-check</span><span class="tag">review-resume</span><span class="tag">privacy-policy</span><span class="tag">draft-nda</span></div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modules" aria-labelledby="modules-title">
+      <div class="section-head"><h2 id="modules-title">3. 九大模块说明</h2><span class="count">9 modules</span></div>
+      <p class="lead">模块是仓库里的组织方式，但这里按产品工作流重新排序。先理解每个模块负责什么，再进入具体条目s 会更顺。</p>
+      <div class="module-grid">
+        <article class="module-card" id="module-pm-product-discovery">
+          <div class="module-index">01</div>
+          <div>
+            <h3>pm-product-discovery</h3>
+            <p class="module-role">把模糊机会变成可验证的问题、假设、实验和用户洞察。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>新产品/新功能还不确定该做什么，或功能请求很多需要整理。</dd>
+              <dt>典型输入</dt><dd>产品想法、用户反馈、访谈目标、待验证假设、功能 backlog。</dd>
+              <dt>典型输出</dt><dd>机会树、假设矩阵、实验计划、访谈脚本、功能优先级。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">analyze-feature-requests</span><span class="tag">brainstorm-experiments-existing</span><span class="tag">brainstorm-experiments-new</span><span class="tag">brainstorm-ideas-existing</span><span class="tag">brainstorm-ideas-new</span><span class="tag">identify-assumptions-existing</span><span class="tag">identify-assumptions-new</span><span class="tag">interview-script</span><span class="tag">metrics-dashboard</span><span class="tag">opportunity-solution-tree</span><span class="tag">prioritize-assumptions</span><span class="tag">prioritize-features</span><span class="tag">summarize-interview</span></div>
+          </div>
+          <strong>13 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-market-research">
+          <div class="module-index">02</div>
+          <div>
+            <h3>pm-market-research</h3>
+            <p class="module-role">建立用户、市场、竞品和客户旅程的事实基础。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>不确定用户是谁、市场多大、竞品是谁，或反馈材料需要综合。</dd>
+              <dt>典型输入</dt><dd>访谈、问卷、评论、竞品信息、行业假设、市场范围。</dd>
+              <dt>典型输出</dt><dd>用户画像、市场细分、TAM/SAM/SOM、竞品对比、旅程地图。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">competitor-analysis</span><span class="tag">customer-journey-map</span><span class="tag">market-segments</span><span class="tag">market-sizing</span><span class="tag">sentiment-analysis</span><span class="tag">user-personas</span><span class="tag">user-segmentation</span></div>
+          </div>
+          <strong>7 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-product-strategy">
+          <div class="module-index">03</div>
+          <div>
+            <h3>pm-product-strategy</h3>
+            <p class="module-role">回答为什么做、为谁做、怎么赢、怎么赚钱、如何取舍。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>立项、年度规划、融资、战略评审、进入新市场或商业化前。</dd>
+              <dt>典型输入</dt><dd>产品方向、目标用户、竞争环境、商业假设、增长目标。</dd>
+              <dt>典型输出</dt><dd>战略画布、价值主张、商业模型、定价策略、SWOT/PESTLE/五力分析。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">ansoff-matrix</span><span class="tag">business-model</span><span class="tag">lean-canvas</span><span class="tag">monetization-strategy</span><span class="tag">pestle-analysis</span><span class="tag">porters-five-forces</span><span class="tag">pricing-strategy</span><span class="tag">product-strategy</span><span class="tag">product-vision</span><span class="tag">startup-canvas</span><span class="tag">swot-analysis</span><span class="tag">value-proposition</span></div>
+          </div>
+          <strong>12 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-execution">
+          <div class="module-index">04</div>
+          <div>
+            <h3>pm-execution</h3>
+            <p class="module-role">把战略和发现结果落成 PRD、故事、路线图、Sprint、测试和发布。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>方向已定，需要进入设计、开发、验收、发布或复盘。</dd>
+              <dt>典型输入</dt><dd>需求想法、PRD 草稿、路线图、会议记录、用户故事、发布内容。</dd>
+              <dt>典型输出</dt><dd>PRD、用户故事、测试场景、Sprint 计划、OKR、发布说明、复盘行动项。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">brainstorm-okrs</span><span class="tag">create-prd</span><span class="tag">dummy-dataset</span><span class="tag">job-stories</span><span class="tag">outcome-roadmap</span><span class="tag">pre-mortem</span><span class="tag">prioritization-frameworks</span><span class="tag">release-notes</span><span class="tag">retro</span><span class="tag">sprint-plan</span><span class="tag">stakeholder-map</span><span class="tag">strategy-red-team</span><span class="tag">summarize-meeting</span><span class="tag">test-scenarios</span><span class="tag">user-stories</span><span class="tag">wwas</span></div>
+          </div>
+          <strong>16 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-go-to-market">
+          <div class="module-index">05</div>
+          <div>
+            <h3>pm-go-to-market</h3>
+            <p class="module-role">决定从谁开始卖、怎么进入市场、渠道如何选、销售如何赢。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>产品即将发布、进入新市场、销售团队需要对齐话术。</dd>
+              <dt>典型输入</dt><dd>目标市场、客户研究、竞品信息、渠道资源、发布目标。</dd>
+              <dt>典型输出</dt><dd>ICP、滩头市场、GTM 策略、渠道动作、销售 battlecard。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">beachhead-segment</span><span class="tag">competitive-battlecard</span><span class="tag">growth-loops</span><span class="tag">gtm-motions</span><span class="tag">gtm-strategy</span><span class="tag">ideal-customer-profile</span></div>
+          </div>
+          <strong>6 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-marketing-growth">
+          <div class="module-index">06</div>
+          <div>
+            <h3>pm-marketing-growth</h3>
+            <p class="module-role">把产品价值转成定位、命名、传播、增长指标和营销创意。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>产品方向清楚，但对外表达、增长路径或核心指标还不清楚。</dd>
+              <dt>典型输入</dt><dd>价值主张、目标用户、竞品定位、产品功能、增长目标。</dd>
+              <dt>典型输出</dt><dd>定位语句、产品命名、营销创意、价值主张文案、北极星指标。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">marketing-ideas</span><span class="tag">north-star-metric</span><span class="tag">positioning-ideas</span><span class="tag">product-name</span><span class="tag">value-prop-statements</span></div>
+          </div>
+          <strong>5 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-data-analytics">
+          <div class="module-index">07</div>
+          <div>
+            <h3>pm-data-analytics</h3>
+            <p class="module-role">把业务问题转成数据查询、留存分析和实验判断。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>上线后需要看数据、分析 cohort、判断 A/B 测试是否成立。</dd>
+              <dt>典型输入</dt><dd>业务问题、schema、CSV/Excel、实验数据、用户行为数据。</dd>
+              <dt>典型输出</dt><dd>SQL、留存图表、实验显著性判断、ship/extend/stop 建议。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">ab-test-analysis</span><span class="tag">cohort-analysis</span><span class="tag">sql-queries</span></div>
+          </div>
+          <strong>3 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-ai-shipping">
+          <div class="module-index">08</div>
+          <div>
+            <h3>pm-ai-shipping</h3>
+            <p class="module-role">让 AI 构建的应用从“能跑”变成“可审查、可交付”。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>AI 写出的应用准备上线、交接、审计或让团队继续维护。</dd>
+              <dt>典型输入</dt><dd>代码库、产品意图、权限规则、用户流程、环境变量和测试情况。</dd>
+              <dt>典型输出</dt><dd>架构/权限/变量/测试覆盖文档，意图与实现差异审计。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">intended-vs-implemented</span><span class="tag">shipping-artifacts</span></div>
+          </div>
+          <strong>2 skills</strong>
+        </article>
+        <article class="module-card" id="module-pm-toolkit">
+          <div class="module-index">09</div>
+          <div>
+            <h3>pm-toolkit</h3>
+            <p class="module-role">覆盖 PM 日常沟通、求职和基础法律/合规草案。</p>
+            <dl>
+              <dt>什么时候用</dt><dd>需要润色文档、评审简历、起草隐私政策或 NDA。</dd>
+              <dt>典型输入</dt><dd>文本、简历、职位描述、产品数据处理说明、合作背景。</dd>
+              <dt>典型输出</dt><dd>语法与逻辑修改建议、简历反馈、隐私政策草案、NDA 草案。</dd>
+            </dl>
+            <div class="tag-row"><span class="tag">draft-nda</span><span class="tag">grammar-check</span><span class="tag">privacy-policy</span><span class="tag">review-resume</span></div>
+          </div>
+          <strong>4 skills</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="scenarios" aria-labelledby="scenarios-title">
+      <div class="section-head"><h2 id="scenarios-title">4. 按场景怎么选 Skills</h2><span class="count">playbooks</span></div>
+      <p class="lead">真实工作里，你通常不是“想用某些 skills”，而是遇到一个场景。下面这些路径可以直接当成组合打法。</p>
+      <div class="scenario-grid">
+        <article class="scenario-card">
+          <h3>我有一个新产品想法</h3>
+          <p>适合创业想法、内部创新项目、还没立项的新方向。</p>
+          <ol><li><code>brainstorm-ideas-new</code></li><li><code>identify-assumptions-new</code></li><li><code>prioritize-assumptions</code></li><li><code>brainstorm-experiments-new</code></li><li><code>startup-canvas</code></li></ol>
+        </article>
+        <article class="scenario-card">
+          <h3>我有一堆用户反馈</h3>
+          <p>适合从工单、销售反馈、评论、访谈里整理机会和优先级。</p>
+          <ol><li><code>sentiment-analysis</code></li><li><code>analyze-feature-requests</code></li><li><code>opportunity-solution-tree</code></li><li><code>prioritize-features</code></li></ol>
+        </article>
+        <article class="scenario-card">
+          <h3>我要写 PRD 并进入开发</h3>
+          <p>适合功能方向已经确定，需要交给设计、工程、QA 协作。</p>
+          <ol><li><code>value-proposition</code></li><li><code>create-prd</code></li><li><code>user-stories / job-stories</code></li><li><code>test-scenarios</code></li><li><code>sprint-plan</code></li></ol>
+        </article>
+        <article class="scenario-card">
+          <h3>我要做上线和 GTM</h3>
+          <p>适合新产品发布、新市场进入、销售和市场团队对齐。</p>
+          <ol><li><code>ideal-customer-profile</code></li><li><code>beachhead-segment</code></li><li><code>positioning-ideas</code></li><li><code>gtm-strategy</code></li><li><code>competitive-battlecard</code></li><li><code>release-notes</code></li></ol>
+        </article>
+        <article class="scenario-card">
+          <h3>我要用数据驱动迭代</h3>
+          <p>适合上线后复盘、增长实验、留存优化和指标体系建设。</p>
+          <ol><li><code>metrics-dashboard</code></li><li><code>sql-queries</code></li><li><code>cohort-analysis</code></li><li><code>ab-test-analysis</code></li><li><code>retro</code></li></ol>
+        </article>
+        <article class="scenario-card">
+          <h3>我要审查 AI 写出来的应用</h3>
+          <p>适合 AI 辅助开发的应用准备上线、交付或交给团队维护。</p>
+          <ol><li><code>shipping-artifacts</code></li><li><code>intended-vs-implemented</code></li><li><code>test-scenarios</code></li><li><code>pre-mortem</code></li></ol>
+        </article>
+      </div>
+    </section>
+
+    <section id="skill-index" aria-labelledby="skill-index-title">
+      <div class="section-head"><h2 id="skill-index-title">5. 68 个 Skills 详细索引</h2><span class="count">complete index</span></div>
+      <p class="lead">这一节按 9 大模块拆分成小表格，并保留连续编号与本地路径。模块顺序按编号排列，方便从 1 查到 68。</p>
+      <div class="module-jump" aria-label="详细索引模块导航">
+        <a href="#skill-index-pm-product-discovery">pm-product-discovery</a><a href="#skill-index-pm-product-strategy">pm-product-strategy</a><a href="#skill-index-pm-execution">pm-execution</a><a href="#skill-index-pm-market-research">pm-market-research</a><a href="#skill-index-pm-go-to-market">pm-go-to-market</a><a href="#skill-index-pm-marketing-growth">pm-marketing-growth</a><a href="#skill-index-pm-data-analytics">pm-data-analytics</a><a href="#skill-index-pm-ai-shipping">pm-ai-shipping</a><a href="#skill-index-pm-toolkit">pm-toolkit</a>
+      </div>
+      
+      <section class="skill-index-block" id="skill-index-pm-product-discovery">
+        <div class="section-head small"><h3>pm-product-discovery <span>产品发现</span></h3><span class="count">13 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">1</td><td class="skill">analyze-feature-requests</td><td>产品发现、backlog 梳理、路线图规划</td><td>把一批客户或内部功能请求按主题、战略一致性、影响、工作量和风险分类排序。</td><td>主题分组、优先级排序、Top 建议、风险提示</td><td><code>pm-product-discovery/skills/analyze-feature-requests/SKILL.md</code></td></tr>
+<tr><td class="num">2</td><td class="skill">brainstorm-experiments-existing</td><td>产品发现、功能验证、迭代前</td><td>为现有产品的功能假设设计低成本实验。</td><td>实验清单、验证指标、实验成本、成功/失败标准</td><td><code>pm-product-discovery/skills/brainstorm-experiments-existing/SKILL.md</code></td></tr>
+<tr><td class="num">3</td><td class="skill">brainstorm-experiments-new</td><td>新产品探索、创业验证、MVP 前</td><td>为新产品想法设计 lean startup / pretotyping 实验。</td><td>landing page、访谈、预售、假门实验、XYZ 假设</td><td><code>pm-product-discovery/skills/brainstorm-experiments-new/SKILL.md</code></td></tr>
+<tr><td class="num">4</td><td class="skill">brainstorm-ideas-existing</td><td>产品发现、机会探索、方案发散</td><td>从 PM、设计师、工程师等角度为现有产品生成方案。</td><td>多视角创意列表、方案分组、可行性提示</td><td><code>pm-product-discovery/skills/brainstorm-ideas-existing/SKILL.md</code></td></tr>
+<tr><td class="num">5</td><td class="skill">brainstorm-ideas-new</td><td>0 到 1 探索、创业构思</td><td>为新产品早期探索生成可能功能和产品方向。</td><td>功能创意、产品方向、差异化角度、早期 MVP 候选</td><td><code>pm-product-discovery/skills/brainstorm-ideas-new/SKILL.md</code></td></tr>
+<tr><td class="num">6</td><td class="skill">identify-assumptions-existing</td><td>方案验证、PRD 前、评审前</td><td>识别现有产品功能中的价值、可用性、商业和技术假设。</td><td>假设清单、风险分类、验证优先级线索</td><td><code>pm-product-discovery/skills/identify-assumptions-existing/SKILL.md</code></td></tr>
+<tr><td class="num">7</td><td class="skill">identify-assumptions-new</td><td>新产品立项、创业验证</td><td>识别新产品概念中的市场、用户、GTM、战略、团队等关键假设。</td><td>8 类风险假设、最大不确定性、验证建议</td><td><code>pm-product-discovery/skills/identify-assumptions-new/SKILL.md</code></td></tr>
+<tr><td class="num">8</td><td class="skill">interview-script</td><td>用户研究、需求发现、售前调研</td><td>生成结构化客户访谈脚本，强调 JTBD 和 The Mom Test 原则。</td><td>访谈目标、开场、核心问题、追问、收尾</td><td><code>pm-product-discovery/skills/interview-script/SKILL.md</code></td></tr>
+<tr><td class="num">9</td><td class="skill">metrics-dashboard</td><td>指标体系建设、上线前后</td><td>设计产品指标看板，包括关键指标、数据源、图表和预警阈值。</td><td>指标树、数据源、图表建议、阈值和监控方案</td><td><code>pm-product-discovery/skills/metrics-dashboard/SKILL.md</code></td></tr>
+<tr><td class="num">10</td><td class="skill">opportunity-solution-tree</td><td>连续发现、机会梳理、团队对齐</td><td>用 OST 将目标、机会、方案、实验串成一棵树。</td><td>Opportunity Solution Tree、机会优先级、实验映射</td><td><code>pm-product-discovery/skills/opportunity-solution-tree/SKILL.md</code></td></tr>
+<tr><td class="num">11</td><td class="skill">prioritize-assumptions</td><td>假设验证、实验规划</td><td>用影响力 x 风险矩阵排序假设，并给每个假设配实验。</td><td>假设优先级矩阵、实验建议、测试顺序</td><td><code>pm-product-discovery/skills/prioritize-assumptions/SKILL.md</code></td></tr>
+<tr><td class="num">12</td><td class="skill">prioritize-features</td><td>Backlog grooming、roadmap、季度规划</td><td>按影响、工作量、风险、战略一致性排序功能 backlog。</td><td>排序表、Top 5 推荐、取舍理由</td><td><code>pm-product-discovery/skills/prioritize-features/SKILL.md</code></td></tr>
+<tr><td class="num">13</td><td class="skill">summarize-interview</td><td>用户研究后、访谈综合</td><td>将客户访谈记录整理成 JTBD、满意度信号和行动项。</td><td>访谈摘要、JTBD、痛点、机会、行动项</td><td><code>pm-product-discovery/skills/summarize-interview/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-product-strategy">
+        <div class="section-head small"><h3>pm-product-strategy <span>产品战略</span></h3><span class="count">12 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">14</td><td class="skill">ansoff-matrix</td><td>增长战略、年度规划</td><td>从现有/新产品 x 现有/新市场分析增长路径。</td><td>4 象限增长方案、风险比较、推荐路径</td><td><code>pm-product-strategy/skills/ansoff-matrix/SKILL.md</code></td></tr>
+<tr><td class="num">15</td><td class="skill">business-model</td><td>商业模式设计、战略梳理</td><td>生成完整 Business Model Canvas。</td><td>9 模块 BMC、关键假设、商业逻辑</td><td><code>pm-product-strategy/skills/business-model/SKILL.md</code></td></tr>
+<tr><td class="num">16</td><td class="skill">lean-canvas</td><td>创业早期、MVP 前</td><td>用 Lean Canvas 快速描述创业项目或新产品假设。</td><td>Lean Canvas、关键风险、验证重点</td><td><code>pm-product-strategy/skills/lean-canvas/SKILL.md</code></td></tr>
+<tr><td class="num">17</td><td class="skill">monetization-strategy</td><td>商业化、定价前</td><td>生成 3-5 种变现策略并分析适配度和验证方式。</td><td>变现方案、优劣势、风险、验证实验</td><td><code>pm-product-strategy/skills/monetization-strategy/SKILL.md</code></td></tr>
+<tr><td class="num">18</td><td class="skill">pestle-analysis</td><td>市场进入、战略评估</td><td>从政治、经济、社会、技术、法律、环境维度扫描宏观环境。</td><td>PESTLE 表、机会与威胁、战略影响</td><td><code>pm-product-strategy/skills/pestle-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">19</td><td class="skill">porters-five-forces</td><td>行业研究、市场吸引力评估</td><td>用波特五力分析行业竞争结构。</td><td>五力分析、竞争强度、进入建议</td><td><code>pm-product-strategy/skills/porters-five-forces/SKILL.md</code></td></tr>
+<tr><td class="num">20</td><td class="skill">pricing-strategy</td><td>商业化、上线前、涨价前</td><td>分析定价模型、竞品价格、支付意愿和价格弹性。</td><td>定价建议、套餐结构、实验方案、风险提示</td><td><code>pm-product-strategy/skills/pricing-strategy/SKILL.md</code></td></tr>
+<tr><td class="num">21</td><td class="skill">product-strategy</td><td>战略制定、立项、年度规划</td><td>用 9 部分 Product Strategy Canvas 创建完整产品战略。</td><td>产品战略画布、战略取舍、关键指标</td><td><code>pm-product-strategy/skills/product-strategy/SKILL.md</code></td></tr>
+<tr><td class="num">22</td><td class="skill">product-vision</td><td>战略起点、团队对齐</td><td>生成鼓舞人心且可执行的产品愿景。</td><td>愿景语句、愿景变体、表达建议</td><td><code>pm-product-strategy/skills/product-vision/SKILL.md</code></td></tr>
+<tr><td class="num">23</td><td class="skill">startup-canvas</td><td>0 到 1、创业项目、内部孵化</td><td>结合产品战略与商业模式，为新产品生成 Startup Canvas。</td><td>Startup Canvas、战略部分、成本与收入模型</td><td><code>pm-product-strategy/skills/startup-canvas/SKILL.md</code></td></tr>
+<tr><td class="num">24</td><td class="skill">swot-analysis</td><td>战略评估、竞品分析、复盘</td><td>分析优势、劣势、机会、威胁，并给出行动建议。</td><td>SWOT 矩阵、战略建议、风险项</td><td><code>pm-product-strategy/skills/swot-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">25</td><td class="skill">value-proposition</td><td>定位、战略、营销前</td><td>用 JTBD 6 部分模板设计价值主张。</td><td>价值主张结构、可复用 statement、替代方案分析</td><td><code>pm-product-strategy/skills/value-proposition/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-execution">
+        <div class="section-head small"><h3>pm-execution <span>交付执行</span></h3><span class="count">16 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">26</td><td class="skill">brainstorm-okrs</td><td>季度规划、团队对齐</td><td>围绕公司目标生成团队级 OKR。</td><td>Objective、Key Results、健康指标建议</td><td><code>pm-execution/skills/brainstorm-okrs/SKILL.md</code></td></tr>
+<tr><td class="num">27</td><td class="skill">create-prd</td><td>需求定义、开发前</td><td>用 8 部分模板创建 PRD。</td><td>PRD、目标、背景、用户、方案、范围、发布计划</td><td><code>pm-execution/skills/create-prd/SKILL.md</code></td></tr>
+<tr><td class="num">28</td><td class="skill">dummy-dataset</td><td>开发测试、Demo、数据产品原型</td><td>生成现实感测试数据。</td><td>假数据文件结构、样例数据、生成脚本</td><td><code>pm-execution/skills/dummy-dataset/SKILL.md</code></td></tr>
+<tr><td class="num">29</td><td class="skill">job-stories</td><td>需求拆解、JTBD backlog</td><td>用 When / I want / So I can 格式写 Job Stories。</td><td>Job Stories、验收标准、边界条件</td><td><code>pm-execution/skills/job-stories/SKILL.md</code></td></tr>
+<tr><td class="num">30</td><td class="skill">outcome-roadmap</td><td>Roadmap 重构、战略沟通</td><td>把功能路线图转成结果导向路线图。</td><td>Outcome roadmap、结果指标、时间与主题</td><td><code>pm-execution/skills/outcome-roadmap/SKILL.md</code></td></tr>
+<tr><td class="num">31</td><td class="skill">pre-mortem</td><td>发布前、重大项目启动前</td><td>在发布或执行前假设项目失败，倒推风险。</td><td>风险清单、launch blocker、fast follow、监控项</td><td><code>pm-execution/skills/pre-mortem/SKILL.md</code></td></tr>
+<tr><td class="num">32</td><td class="skill">prioritization-frameworks</td><td>优先级决策、团队方法选择</td><td>提供 RICE、ICE、Kano、MoSCoW 等优先级框架参考。</td><td>框架选择建议、计算公式、模板</td><td><code>pm-execution/skills/prioritization-frameworks/SKILL.md</code></td></tr>
+<tr><td class="num">33</td><td class="skill">release-notes</td><td>发布后、客户沟通</td><td>根据 tickets、PRD、changelog 生成面向用户的发布说明。</td><td>Release notes、新功能/优化/修复分类</td><td><code>pm-execution/skills/release-notes/SKILL.md</code></td></tr>
+<tr><td class="num">34</td><td class="skill">retro</td><td>Sprint 结束、项目复盘</td><td>引导 Sprint retrospective。</td><td>回顾摘要、行动项、owner、截止时间</td><td><code>pm-execution/skills/retro/SKILL.md</code></td></tr>
+<tr><td class="num">35</td><td class="skill">sprint-plan</td><td>Sprint planning</td><td>做 Sprint 计划，包括容量、故事选择、依赖和风险。</td><td>Sprint 目标、容量估算、故事列表、风险依赖</td><td><code>pm-execution/skills/sprint-plan/SKILL.md</code></td></tr>
+<tr><td class="num">36</td><td class="skill">stakeholder-map</td><td>跨团队项目、发布前、组织沟通</td><td>用权力/兴趣矩阵管理利益相关方。</td><td>Stakeholder map、沟通节奏、参与策略</td><td><code>pm-execution/skills/stakeholder-map/SKILL.md</code></td></tr>
+<tr><td class="num">37</td><td class="skill">strategy-red-team</td><td>高风险决策前、评审前</td><td>红队审查 PRD、路线图或战略中的关键假设。</td><td>失败模式、证据缺口、便宜测试、kill criteria</td><td><code>pm-execution/skills/strategy-red-team/SKILL.md</code></td></tr>
+<tr><td class="num">38</td><td class="skill">summarize-meeting</td><td>会议后、项目推进</td><td>将会议 transcript 整理成决策、摘要和行动项。</td><td>会议纪要、关键决策、行动项、后续问题</td><td><code>pm-execution/skills/summarize-meeting/SKILL.md</code></td></tr>
+<tr><td class="num">39</td><td class="skill">test-scenarios</td><td>QA 准备、验收前</td><td>从用户故事或功能规格生成测试场景。</td><td>测试场景、步骤、预期结果、角色和前置条件</td><td><code>pm-execution/skills/test-scenarios/SKILL.md</code></td></tr>
+<tr><td class="num">40</td><td class="skill">user-stories</td><td>Backlog 拆解、开发前</td><td>按 3C 和 INVEST 原则写用户故事。</td><td>User stories、描述、验收标准、设计链接占位</td><td><code>pm-execution/skills/user-stories/SKILL.md</code></td></tr>
+<tr><td class="num">41</td><td class="skill">wwas</td><td>Backlog 管理、需求澄清</td><td>用 Why-What-Acceptance 格式写 backlog item。</td><td>WWA backlog items、验收标准</td><td><code>pm-execution/skills/wwas/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-market-research">
+        <div class="section-head small"><h3>pm-market-research <span>市场研究</span></h3><span class="count">7 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">42</td><td class="skill">competitor-analysis</td><td>市场研究、战略输入、销售准备</td><td>分析竞品优劣势、定位和差异化机会。</td><td>竞品列表、对比表、差异化机会</td><td><code>pm-market-research/skills/competitor-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">43</td><td class="skill">customer-journey-map</td><td>用户研究、体验优化、服务设计</td><td>创建端到端客户旅程地图。</td><td>阶段、触点、情绪、痛点、机会</td><td><code>pm-market-research/skills/customer-journey-map/SKILL.md</code></td></tr>
+<tr><td class="num">44</td><td class="skill">market-segments</td><td>市场探索、ICP 前</td><td>识别 3-5 个潜在客户细分。</td><td>细分市场、JTBD、产品适配度、优先级</td><td><code>pm-market-research/skills/market-segments/SKILL.md</code></td></tr>
+<tr><td class="num">45</td><td class="skill">market-sizing</td><td>投资评估、立项、市场进入</td><td>估算 TAM、SAM、SOM。</td><td>市场规模估算、假设、top-down / bottom-up 计算</td><td><code>pm-market-research/skills/market-sizing/SKILL.md</code></td></tr>
+<tr><td class="num">46</td><td class="skill">sentiment-analysis</td><td>用户反馈分析、迭代规划</td><td>分析用户反馈情绪、主题和满意度。</td><td>情绪分布、主题、用户段洞察、行动建议</td><td><code>pm-market-research/skills/sentiment-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">47</td><td class="skill">user-personas</td><td>用户研究、需求沟通</td><td>从研究数据生成用户画像。</td><td>3 个左右 persona、JTBD、痛点、收益、洞察</td><td><code>pm-market-research/skills/user-personas/SKILL.md</code></td></tr>
+<tr><td class="num">48</td><td class="skill">user-segmentation</td><td>用户研究、个性化、GTM</td><td>基于行为、JTBD 和需求对用户分群。</td><td>用户分群、特征、需求、策略建议</td><td><code>pm-market-research/skills/user-segmentation/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-go-to-market">
+        <div class="section-head small"><h3>pm-go-to-market <span>GTM</span></h3><span class="count">6 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">49</td><td class="skill">beachhead-segment</td><td>GTM 前、市场进入</td><td>选择最适合首先切入的滩头市场。</td><td>Segment 评分、推荐 beachhead、理由和风险</td><td><code>pm-go-to-market/skills/beachhead-segment/SKILL.md</code></td></tr>
+<tr><td class="num">50</td><td class="skill">competitive-battlecard</td><td>销售赋能、发布前后</td><td>生成销售可用的竞品 battlecard。</td><td>定位、功能对比、异议处理、win/loss 线索</td><td><code>pm-go-to-market/skills/competitive-battlecard/SKILL.md</code></td></tr>
+<tr><td class="num">51</td><td class="skill">growth-loops</td><td>增长设计、GTM、PLG</td><td>识别可持续增长循环。</td><td>增长循环图、触发点、输入输出、优化建议</td><td><code>pm-go-to-market/skills/growth-loops/SKILL.md</code></td></tr>
+<tr><td class="num">52</td><td class="skill">gtm-motions</td><td>GTM 策略、渠道规划</td><td>选择 GTM 动作和渠道组合。</td><td>渠道建议、优先级、工具和动作清单</td><td><code>pm-go-to-market/skills/gtm-motions/SKILL.md</code></td></tr>
+<tr><td class="num">53</td><td class="skill">gtm-strategy</td><td>发布前、新市场进入</td><td>制定完整 go-to-market 策略。</td><td>GTM plan、messaging、渠道、成功指标、发布节奏</td><td><code>pm-go-to-market/skills/gtm-strategy/SKILL.md</code></td></tr>
+<tr><td class="num">54</td><td class="skill">ideal-customer-profile</td><td>GTM 前、销售聚焦</td><td>从研究数据定义 ICP。</td><td>ICP 描述、行为特征、JTBD、需求、排除条件</td><td><code>pm-go-to-market/skills/ideal-customer-profile/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-marketing-growth">
+        <div class="section-head small"><h3>pm-marketing-growth <span>营销增长</span></h3><span class="count">5 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">55</td><td class="skill">marketing-ideas</td><td>市场推广、增长实验</td><td>生成低成本营销活动创意。</td><td>5 个营销想法、渠道、文案角度、参与理由</td><td><code>pm-marketing-growth/skills/marketing-ideas/SKILL.md</code></td></tr>
+<tr><td class="num">56</td><td class="skill">north-star-metric</td><td>指标体系、增长管理</td><td>定义北极星指标和输入指标。</td><td>NSM、输入指标、指标校验、业务游戏分类</td><td><code>pm-marketing-growth/skills/north-star-metric/SKILL.md</code></td></tr>
+<tr><td class="num">57</td><td class="skill">positioning-ideas</td><td>定位、官网文案、销售话术</td><td>生成差异化定位方向。</td><td>定位语句、竞品差异、理由和适用人群</td><td><code>pm-marketing-growth/skills/positioning-ideas/SKILL.md</code></td></tr>
+<tr><td class="num">58</td><td class="skill">product-name</td><td>品牌早期、产品包装</td><td>生成产品命名方案。</td><td>5 个名称、命名理由、品牌联想</td><td><code>pm-marketing-growth/skills/product-name/SKILL.md</code></td></tr>
+<tr><td class="num">59</td><td class="skill">value-prop-statements</td><td>产品营销、转化优化</td><td>将价值主张转成营销、销售、onboarding 文案。</td><td>网站标题、销售话术、onboarding 文案</td><td><code>pm-marketing-growth/skills/value-prop-statements/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-data-analytics">
+        <div class="section-head small"><h3>pm-data-analytics <span>数据分析</span></h3><span class="count">3 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">60</td><td class="skill">ab-test-analysis</td><td>实验后、增长迭代</td><td>分析 A/B 测试显著性、样本量、置信区间和决策建议。</td><td>显著性判断、置信区间、ship/extend/stop 建议</td><td><code>pm-data-analytics/skills/ab-test-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">61</td><td class="skill">cohort-analysis</td><td>数据分析、留存优化</td><td>分析 cohort 留存、采用和流失趋势。</td><td>留存表、趋势、异常、图表建议、后续研究</td><td><code>pm-data-analytics/skills/cohort-analysis/SKILL.md</code></td></tr>
+<tr><td class="num">62</td><td class="skill">sql-queries</td><td>数据探索、报表、分析准备</td><td>将自然语言业务问题转成 SQL。</td><td>SQL 查询、解释、性能建议、测试查询</td><td><code>pm-data-analytics/skills/sql-queries/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-ai-shipping">
+        <div class="section-head small"><h3>pm-ai-shipping <span>AI 交付</span></h3><span class="count">2 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">63</td><td class="skill">intended-vs-implemented</td><td>AI 应用交付、安全审查</td><td>审计文档意图和代码实际实现之间的差异。</td><td>意图证据、实现证据、不一致项、风险级别</td><td><code>pm-ai-shipping/skills/intended-vs-implemented/SKILL.md</code></td></tr>
+<tr><td class="num">64</td><td class="skill">shipping-artifacts</td><td>上线前、交接前、审计前</td><td>为 AI 构建应用整理交付审查文档。</td><td>architecture、flows、permissions、env、test coverage 等文档</td><td><code>pm-ai-shipping/skills/shipping-artifacts/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="skill-index-block" id="skill-index-pm-toolkit">
+        <div class="section-head small"><h3>pm-toolkit <span>PM 工具箱</span></h3><span class="count">4 skills</span></div>
+        <div class="table-wrap">
+          <table class="skill-index-table module-skill-table">
+            <thead><tr><th>序号</th><th>Skill</th><th>适用阶段</th><th>解决的问题</th><th>典型产出</th><th>路径</th></tr></thead>
+            <tbody><tr><td class="num">65</td><td class="skill">draft-nda</td><td>合作前、商务沟通</td><td>起草 NDA 草案。</td><td>NDA 草案、条款说明、法律审查提示</td><td><code>pm-toolkit/skills/draft-nda/SKILL.md</code></td></tr>
+<tr><td class="num">66</td><td class="skill">grammar-check</td><td>文档发布前、邮件前、简历前</td><td>检查文本语法、逻辑和表达流畅度。</td><td>问题清单、定点修改建议、逻辑/流畅度提示</td><td><code>pm-toolkit/skills/grammar-check/SKILL.md</code></td></tr>
+<tr><td class="num">67</td><td class="skill">privacy-policy</td><td>产品上线前、合规准备</td><td>起草隐私政策草案。</td><td>隐私政策草案、合规提示、需法律审查条款</td><td><code>pm-toolkit/skills/privacy-policy/SKILL.md</code></td></tr>
+<tr><td class="num">68</td><td class="skill">review-resume</td><td>求职、转岗、晋升材料</td><td>评审和优化 PM 简历。</td><td>简历反馈、改写建议、关键词、XYZ+S 优化</td><td><code>pm-toolkit/skills/review-resume/SKILL.md</code></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="choice-guide" aria-labelledby="choice-guide-title">
+      <div class="section-head"><h2 id="choice-guide-title">6. 如何选择 Skills</h2><span class="count">decision guide</span></div>
+      <div class="choice-guide">
+        <p>如果你只有一个模糊想法，先用 discovery 类 skills，不要直接写 PRD。</p>
+        <p>如果你已经有方向但团队不对齐，先用 strategy 类 skills，把目标用户、价值主张、取舍和指标说清楚。</p>
+        <p>如果你已经决定要做，进入 execution 类 skills，把 PRD、用户故事、测试场景、Sprint 计划补齐。</p>
+        <p>如果你准备上线，优先使用 GTM、marketing-growth 和 release 相关 skills。</p>
+        <p>如果你已经上线，使用 data analytics 和 retro 类 skills 判断下一轮怎么迭代。</p>
+        <p>如果这是 AI 快速生成的应用，不要只看功能能不能跑，要用 ai-shipping 类 skills 补齐文档和审计意图与实现差异。</p>
+      </div>
+    </section>
+
+      </main>
+</body>
+</html>
